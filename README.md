@@ -1,84 +1,119 @@
 # 🚀 InsightEngine: The Automated Data Storyteller
 
 **Track:** Data Engineering & Analytics (H-001)  
-**Tagline:** Converting raw chaotic data into executive-ready PDF & PPT narratives in under 60 seconds using GenAI.
+**Tagline:** A Multi-Agentic System that converts raw CSV/Excel logs into executive-ready Strategic PDF Reports in under 60 seconds.
 
-![Project Status](https://img.shields.io/badge/Status-Prototype-green) ![Python](https://img.shields.io/badge/Backend-FastAPI-blue) ![React](https://img.shields.io/badge/Frontend-React-cyan) ![AI](https://img.shields.io/badge/AI-Gemini_1.5-orange)
+![Project Status](https://img.shields.io/badge/Status-Complete-success) ![Python](https://img.shields.io/badge/Backend-FastAPI-blue) ![React](https://img.shields.io/badge/Frontend-React_TypeScript-cyan) ![AI](https://img.shields.io/badge/AI-Gemini_2.5_Flash-orange)
 
 ---
 
-## 1. Context & Problem (The "Why")
+## 1. The Context & Problem
 **The Pain Point:**  
 Marketing and Sales teams currently waste 4-6 hours every week manually downloading CSVs, cleaning them in Excel, and taking screenshots to paste into PowerPoint decks. This process is:
 1.  **Slow:** Insights lag behind real-time data.
-2.  **Error-Prone:** Manual copy-pasting leads to wrong numbers.
-3.  **Boring:** High-value analysts spend time on low-value formatting.
+2.  **Bias-Prone:** Humans cherry-pick data that looks good rather than what is statistically significant.
+3.  **Unscalable:** Manually analyzing correlations across 20+ columns (e.g., Demographics vs. Loyalty) is impossible for humans to do quickly.
 
 **The Solution:**  
-**InsightEngine** is an automated pipeline. You simply drop a raw file (CSV, Excel, JSON) into the interface, and our "Universal Ingestion Engine" processes it, while our "AI Agent" writes the strategic narrative. The result is a downloadable, pixel-perfect PDF/PPT report.
+**InsightEngine** is an event-driven pipeline. You simply drop a raw file (`customers.csv`, Excel, JSON) into the interface. Our system uses a **2-Stage Agentic Workflow** to mathematically identify hidden trends, select the most relevant visualizations, and write a "Senior Analyst" level report automatically.
 
 ---
 
 ## 2. Expected End Result
 **For the User:**
-1.  **Input:** Upload a raw marketing campaign CSV (or any structured data).
-2.  **Process:** The system auto-detects schema, generates trend charts, and uses Google Gemini to write an "Executive Summary."
+1.  **Input:** Upload a raw dataset (e.g., `customers.csv`).
+2.  **Action:** The system automatically profiles the data.
 3.  **Output:** 
-    *   📄 A **PDF Report** with charts and AI commentary.
-    *   📊 A **PowerPoint (PPTX)** slide deck for meetings.
+    *   A **Strategic PDF Report** containing Executive Summaries, Deep-Dive Insights, and Strategic Recommendations.
+    *   **Smart Visualizations:** Charts are automatically generated and aligned with the text.
+    *   **Highlighted Insights:** Key impact metrics are **bolded** for readability.
 
 ---
 
-## 3. Technical Approach & Architecture
-We moved beyond simple scripting to a modular **FastAPI + React** architecture.
+## 3. Technical Approach (The "Secret Sauce")
 
-### 🏗 System Architecture:
-1.  **Universal Ingestion Layer:** A Python-based adapter pattern that standardizes inputs (`.csv`, `.xlsx`, `.json`) into a unified Pandas DataFrame.
-2.  **Statistical Engine:** Uses `Pandas` and `Matplotlib` to mathematically identify trends (Peaks, Troughs, Correlations) before the AI sees the data.
-3.  **The AI Analyst (Brain):** 
-    *   We pass statistical summaries (not raw PII) to **Google Gemini 1.5 Flash**.
-    *   System Prompt: *"Act as a Senior Data Analyst. Find the anomalies and suggest 3 actionable steps."*
-4.  **Reporting Engine:** 
-    *   `FPDF` for generating document layouts.
-    *   `python-pptx` for generating native editable slides.
+We moved beyond simple LLM wrapping to build a robust **Deterministic + Probabilistic** pipeline.
+
+### 🏗 System Architecture Flow:
+
+#### 1. Universal Ingestion & One-Hot Encoding
+*   **Logic:** We built a `UniversalIngestor` class that standardizes inputs into a strict Pandas DataFrame.
+*   **The Math:** Before sending data to the AI, we perform **One-Hot Encoding** on categorical variables (e.g., `Country`, `Gender`, `Loyalty Tier`).
+*   **Why?** This allows us to calculate a mathematical **Correlation Matrix** across mixed data types, revealing hidden patterns (e.g., "Gender" vs "Churn") that standard tools miss.
+
+#### 2. The 2-Stage Agentic Pipeline (Gemini 2.5 Flash)
+
+*   **Stage 1: The Strategist (Selector Agent)**
+    *   *Input:* The One-Hot Correlation Matrix + Metadata of 20+ pre-generated charts.
+    *   *Task:* "Analyze the correlations. Select the Top 4-6 charts that explain the most critical business variance."
+    *   *Output:* A JSON list of Shortlisted Chart IDs (filtering out noise).
+
+*   **Stage 2: The Storyteller (Report Agent)**
+    *   *Input:* The Shortlisted Charts + Statistical Summary.
+    *   *Task:* "Write a narrative report. Assign specific charts to specific insights. Use **bold** formatting for impact."
+    *   *Output:* Structured JSON content with specific Chart IDs linked to text sections.
+
+#### 3. The Smart PDF Engine (Layout Algorithm)
+We built a custom `PDFReport` class in Python to solve common generation issues:
+*   **Lookahead Logic:** Before printing a section, the engine calculates the vertical space required (`Heading + Chart + Text`). If the cursor `y > 220mm`, it forces a page break. This prevents "Orphan Headings" (titles at the bottom of a page with the graph on the next).
+*   **Insight Tracking:** A monitoring variable tracks the number of generated insights to dynamically number them ("Insight 1", "Insight 2") while keeping static headers like "Executive Summary" clean.
 
 ---
 
 ## 4. Tech Stack
-*   **Frontend:** React.js + Vite + Material UI (MUI)
-*   **Backend:** Python (FastAPI)
-*   **Data Processing:** Pandas, NumPy
-*   **AI Model:** Google Gemini 1.5 Flash (via LangChain)
-*   **Visualization:** Matplotlib (Agg backend)
-*   **Reporting:** FPDF (PDF), python-pptx (PowerPoint)
+*   **Frontend:** React.js, TypeScript, Vite, Material UI (MUI).
+*   **Backend:** Python 3.9+, FastAPI.
+*   **Data Processing:** Pandas, NumPy, Scikit-Learn (One-Hot Encoding).
+*   **AI Model:** Google Gemini 2.5 Flash (via LangChain).
+*   **Visualization:** Matplotlib, Seaborn.
+*   **Reporting:** FPDF (Custom Class).
 
 ---
 
-## 5. Challenges & Solutions
-**Challenge 1: AI Hallucinations**  
-*Issue:* The LLM would sometimes invent numbers if we just asked "How did we do?".  
-*Solution:* We implemented a **"Strict Context" pipeline**. We calculate the math *deterministically* using Python first, and force the LLM to only interpret those specific numbers, preventing it from doing its own math.
+## 5. Visual Proof
 
-**Challenge 2: Universal File Parsing**  
-*Issue:* Users upload messy Excel files with different headers.  
-*Solution:* Built a `UniversalIngestor` class that performs basic schema detection to standardize column names before processing.
+### 1. The Dashboard Interface
+*Clean, Modern UI with Drag-and-Drop capability.*
+![Home Page](screenshots/home_page.png)
+
+### 2. The AI Analyst Agent
+*Real-time processing updates. The user uploads `customers.csv` and the Agent begins the statistical profiling.*
+![Chat Interface](screenshots/chat_interface.png)
+
+### 3. Shortlisted Visuals & Correlation Matrix
+*The "Strategist Agent" automatically curated these specific charts from the raw data based on the One-Hot Correlation Matrix shown.*
+![Shortlisted Visuals](screenshots/shortlisted_visuals.png)
+
+### 4. The Final Strategic Report (PDF)
+*The final output. Note the **Bolded Text**, the perfect alignment of the Chart under "Insight 5", and the "Strategic Recommendations" section.*
+![PDF Report](screenshots/pdf_report.png)
 
 ---
 
-## 6. Visual Proof
-*(Screenshots to be added after first build)*
+## 6. How to Run Locally
 
-*   **Ingestion Interface:** React-based drag-and-drop.
-*   **AI Chat Analysis:** Real-time conversation with the data.
-*   **Final Artifact:** The generated PDF Report.
+### Prerequisites
+*   Python 3.9+
+*   Node.js & npm
+*   A Google Gemini API Key
 
----
-
-## 7. How to Run Locally
-
-### Backend
+### Step 1: Backend Setup
 ```bash
 cd backend
+python -m venv venv
+# Activate Venv (Windows: venv\Scripts\activate | Mac: source venv/bin/activate)
 pip install -r requirements.txt
-# Add GOOGLE_API_KEY to .env file
+
+# Create a .env file with your key
+echo "GOOGLE_API_KEY=AIzaSy..." > .env
+
+# Run Server
 python main.py
+
+### Step 2: Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+
+

@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pandas
+matplotlib
+fpdf
+python-pptx
+python-multipart
+langchain-google-genai
+python-dotenv
+openpyxl
+seaborn
